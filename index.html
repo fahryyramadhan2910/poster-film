@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Movie Posters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-color: #0d0d12;
+            --text-color: #fdfdfd;
+            --primary-accent: #e50914;
+            --card-bg: #1a1a24;
+            --glass-bg: rgba(20, 20, 30, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 4rem 2rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+            text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        p.subtitle {
+            font-size: 1.2rem;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            width: 100%;
+            max-width: 1300px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .movie-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background-color: var(--card-bg);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            cursor: pointer;
+            aspect-ratio: 2 / 3;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .movie-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.7), 0 0 40px rgba(229, 9, 20, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .poster-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .movie-card:hover .poster-image {
+            transform: scale(1.1);
+        }
+
+        .poster-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(13, 13, 18, 0.95) 0%, rgba(13, 13, 18, 0.6) 40%, rgba(13, 13, 18, 0.1) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2.5rem 2rem;
+        }
+
+        .movie-card:hover .poster-overlay {
+            opacity: 1;
+        }
+
+        .genre {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(229, 9, 20, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 15px rgba(229, 9, 20, 0.4);
+            transform: translateY(-20px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .movie-card:hover .genre {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .movie-info {
+            transform: translateY(40px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition-delay: 0.05s;
+        }
+
+        .movie-card:hover .movie-info {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .movie-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .movie-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            font-size: 1rem;
+            color: #ddd;
+            margin-bottom: 1.5rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #f5c518;
+            font-weight: 600;
+        }
+
+        .duration {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .play-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: var(--text-color);
+            color: var(--bg-color);
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease;
+            width: 100%;
+        }
+
+        .play-btn:hover {
+            background: var(--primary-accent);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .ambient-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 80vw;
+            height: 80vh;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.08) 0%, transparent 60%);
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            .movie-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header>
+        <h1>Cinema Showcase</h1>
+        <p class="subtitle">Explore our curated collection of breathtaking movies across different genres, featuring stunning visuals, top ratings, and gripping stories.</p>
+    </header>
+
+    <div class="movie-grid">
+        <!-- Action Movie -->
+        <div class="movie-card">
+            <div class="poster-wrapper">
+                <img src="images/action.png" alt="Action Movie Poster" class="poster-image">
+                <div class="poster-overlay">
+                    <span class="genre">Action</span>
+                    <div class="movie-info">
+                        <h2 class="movie-title">Code of Silence</h2>
+                        <div class="movie-meta">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 8.5/10</span>
+                            <span class="duration"><i class="fa-regular fa-clock"></i> 2h 15m</span>
+                        </div>
+                        <button class="play-btn"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sci-Fi Movie -->
+        <div class="movie-card">
+            <div class="poster-wrapper">
+                <img src="images/scifi.png" alt="Sci-Fi Movie Poster" class="poster-image">
+                <div class="poster-overlay">
+                    <span class="genre">Sci-Fi</span>
+                    <div class="movie-info">
+                        <h2 class="movie-title">Beyond the Stars</h2>
+                        <div class="movie-meta">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 9.1/10</span>
+                            <span class="duration"><i class="fa-regular fa-clock"></i> 2h 45m</span>
+                        </div>
+                        <button class="play-btn"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horror Movie -->
+        <div class="movie-card">
+            <div class="poster-wrapper">
+                <img src="images/horror.png" alt="Horror Movie Poster" class="poster-image">
+                <div class="poster-overlay">
+                    <span class="genre">Horror</span>
+                    <div class="movie-info">
+                        <h2 class="movie-title">The Whispering Cabin</h2>
+                        <div class="movie-meta">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 7.6/10</span>
+                            <span class="duration"><i class="fa-regular fa-clock"></i> 1h 50m</span>
+                        </div>
+                        <button class="play-btn"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Romance Movie -->
+        <div class="movie-card">
+            <div class="poster-wrapper">
+                <img src="images/romance.png" alt="Romance Movie Poster" class="poster-image">
+                <div class="poster-overlay">
+                    <span class="genre">Romance</span>
+                    <div class="movie-info">
+                        <h2 class="movie-title">Sunset Promises</h2>
+                        <div class="movie-meta">
+                            <span class="rating"><i class="fa-solid fa-star"></i> 8.2/10</span>
+                            <span class="duration"><i class="fa-regular fa-clock"></i> 2h 05m</span>
+                        </div>
+                        <button class="play-btn"><i class="fa-solid fa-play"></i> Watch Trailer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
